@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="de" class="h-full">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Niklas Ganz – Ads & Kurzvideo Agentur</title>
+		<!-- Tailwind via CDN -->
+		<script src="https://cdn.tailwindcss.com"></script>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;600;700&family=Roboto:wght@400;500;700&family=Montserrat:wght@400;600;800&family=Manrope:wght@400;600;800&family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;600;700&family=Sora:wght@400;600;700&family=Outfit:wght@400;600;700&family=Lexend:wght@400;600;700&family=Urbanist:wght@400;600;700&family=Work+Sans:wght@400;600;700&family=Raleway:wght@400;600;700&family=Nunito:wght@400;700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet" />
+		<style>
+		  :root{
+			--app-font: 'Inter', system-ui, sans-serif;
+			/* Theme vars */
+			--c-bg: #0B1220; /* page background */
+			--c-surface-1: rgba(255,255,255,0.05);
+			--c-surface-2: rgba(255,255,255,0.10);
+			--c-border: rgba(255,255,255,0.10);
+			--c-text: #ffffff;
+			--c-text-muted: #cbd5e1; /* slate-300 */
+			--c-brand: #4A52F7; /* brand-600 */
+			--c-brand-soft: rgba(90, 100, 255, 0.20); /* bg-brand-600/20 */
+			--c-brand-ring: rgba(90, 100, 255, 0.30); /* ring-brand-600/30 */
+			/* Accent (zweite Kategorie) */
+			--c-accent: #6366F1;
+			--c-accent-soft: rgba(99,102,241,0.20); /* indigo-500/20 */
+			/* Hero gradient + glows */
+			--c-hero-from: rgba(11,18,32,1);
+			--c-hero-via: rgba(17,24,40,1);
+			--c-hero-to: rgba(11,18,32,1);
+			--c-glow-1: rgba(74,82,247,0.25);
+			--c-glow-2: rgba(99,102,241,0.20);
+		  }
+		  /* Apply chosen font to the entire page (navbar, hero, features, etc.) */
+		  html, body, body * { font-family: var(--app-font) !important; }
+		  /* Improve readability on dark backgrounds */
+		  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+		  /* Theme color mappings overriding Tailwind utility colors in this page */
+		  body { background-color: var(--c-bg) !important; color: var(--c-text); }
+		  .bg-night-900, .bg-night-900\/40, .bg-night-900\/60 { background-color: var(--c-bg) !important; }
+		  .bg-night-900\/80 { background-color: var(--c-nav, rgba(11,18,32,0.85)) !important; }
+		  /* Map hero gradient to variables */
+		  .bg-gradient-to-br.from-night-900.via-night-800.to-night-900 {
+			background-image: linear-gradient(to bottom right, var(--c-hero-from), var(--c-hero-via), var(--c-hero-to)) !important;
+		  }
+
+		  /* Sidebar (ui-shell) should stay constant, not follow page theme */
+		  .ui-shell {
+			--c-bg: #0B1220;
+			--c-surface-1: rgba(255,255,255,0.05);
+			--c-surface-2: rgba(255,255,255,0.10);
+			--c-border: rgba(255,255,255,0.10);
+			--c-text: #ffffff;
+			--c-text-muted: #cbd5e1;
+			--c-brand: #4A52F7;
+			--c-brand-soft: rgba(90, 100, 255, 0.20);
+			--c-brand-ring: rgba(90, 100, 255, 0.30);
+		  }
+		  /* Keep Tailwind text-white as actual white for contrast-sensitive elements */
+		  .text-slate-300 { color: var(--c-text-muted) !important; }
+		  /* When theme is light, force .text-white to use theme text color for readability */
+		  .is-light .text-white { color: var(--c-text) !important; }
+		  /* Feature cards use surfaces; ensure border contrast on light */
+		  .ring-white\/10 { border-color: var(--c-border) !important; }
+		  .text-brand-400 { color: var(--c-brand) !important; }
+		  .decoration-brand-500 { text-decoration-color: var(--c-brand) !important; }
+		  .bg-white\/5 { background-color: var(--c-surface-1) !important; }
+		  .bg-white\/10 { background-color: var(--c-surface-2) !important; }
+		  .hover\:bg-white\/10:hover { background-color: var(--c-surface-2) !important; }
+		  .ring-white\/10, .border-white\/10 { --tw-ring-color: var(--c-border) !important; border-color: var(--c-border) !important; }
+		  body, body * { --tw-ring-color: var(--c-border) !important; }
+		  .bg-brand-600 { background-color: var(--c-brand) !important; }
+		  .hover\:bg-brand-500:hover { background-color: var(--c-brand) !important; }
+		  .bg-brand-600\/20 { background-color: var(--c-brand-soft) !important; }
+		  .ring-brand-600\/30 { --tw-ring-color: var(--c-brand-ring) !important; }
+		  /* Ensure readable text on brand buttons */
+		  .bg-brand-600 { color: #ffffff !important; }
+		  .from-brand-600 { --tw-gradient-from: var(--c-brand) !important; }
+		  .bg-indigo-500\/20 { background-color: var(--c-accent-soft) !important; }
+		</style>
+		<script>
+			tailwind.config = {
+				theme: {
+					extend: {
+						fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
+						colors: {
+							night: {
+								900: '#0B1220',
+								800: '#111828',
+								700: '#1a2240',
+							},
+							brand: {
+								400: '#6C8CFF',
+								500: '#5B61FF',
+								600: '#4A52F7',
+							}
+						},
+						boxShadow: {
+							glass: '0 8px 30px -10px rgba(0,0,0,.45)',
+						}
+					}
+				}
+			};
+		</script>
+		<meta name="color-scheme" content="dark" />
+	</head>
+	<body class="min-h-full bg-night-900 text-slate-300 font-sans">
+		<!-- Sticky Navbar (like the screenshots; turns solid on scroll) -->
+		<header id="site-header" class="fixed top-0 inset-x-0 z-50 bg-transparent transition-all duration-300">
+			<nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+				<div class="flex items-center justify-between py-4 transition-all duration-300">
+					<!-- Brand -->
+					<a href="#" class="flex items-center gap-3">
+						<span class="inline-grid place-items-center h-9 w-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-500 text-white shadow ring-1 ring-white/10">
+							<!-- simple logo mark -->
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3 6.7 3.7v7L12 18.7 5.3 13V6l6.7-3.7Z"/></svg>
+						</span>
+						<span class="text-lg font-semibold tracking-tight text-white">Niklas Ganz</span>
+					</a>
+
+					<!-- Desktop Nav -->
+					<div class="hidden md:flex items-center gap-8">
+						<a href="#" class="text-sm font-medium text-brand-400">Home</a>
+						<a href="#about" class="text-sm font-medium text-slate-300 hover:text-white transition">Über uns</a>
+						<a href="#features" class="text-sm font-medium text-slate-300 hover:text-white transition">Leistungen</a>
+						<button class="inline-flex items-center gap-1 text-sm font-medium text-slate-300 hover:text-white transition">
+							Pages
+							<svg class="h-4 w-4 opacity-70" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 10.94l3.71-3.71a.75.75 0 1 1 1.06 1.06l-4.24 4.24a.75.75 0 0 1-1.06 0L5.21 8.29a.75.75 0 0 1 .02-1.08Z" clip-rule="evenodd"/></svg>
+						</button>
+						<a href="#cta" class="text-sm font-medium text-slate-300 hover:text-white transition">Kontakt</a>
+					</div>
+
+					<!-- Actions -->
+					<div class="hidden md:flex items-center gap-3">
+						<a href="#signin" class="inline-flex items-center rounded-lg bg-brand-600/20 text-brand-400 px-4 py-2 text-sm font-semibold ring-1 ring-brand-600/30 hover:bg-brand-600/30">Sign In</a>
+						<a href="#signup" class="inline-flex items-center rounded-lg bg-white/10 text-white px-4 py-2 text-sm font-semibold ring-1 ring-white/10 hover:bg-white/15">Sign Up</a>
+						<button aria-label="Theme" class="grid place-items-center h-10 w-10 rounded-lg bg-white/5 ring-1 ring-white/10 hover:bg-white/10">
+							<svg class="h-4 w-4 text-white/80" viewBox="0 0 24 24" fill="currentColor"><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12Zm0-16a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 18a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1Zm10-8a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1ZM4 12a1 1 0 0 1-1 1H2a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1Zm14.95 6.364a1 1 0 0 1-1.414 1.414l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707ZM6.464 5.05A1 1 0 1 1 5.05 6.464l-.707-.707A1 1 0 1 1 5.757 4.05l.707.707Zm12.021-1.293a1 1 0 0 1 0 1.415l-.707.707a1 1 0 0 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0ZM6.464 18.95a1 1 0 1 1-1.415 1.414l-.707-.707a1 1 0 1 1 1.415-1.414l.707.707Z"/></svg>
+						</button>
+						<button class="open-font-panel grid place-items-center h-10 w-10 rounded-lg bg-white/5 ring-1 ring-white/10 hover:bg-white/10" aria-label="Schriften öffnen">
+							<!-- sidebar icon -->
+							<svg class="h-5 w-5 text-white/80" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16v2H4V5Zm0 6h10v2H4v-2Zm0 6h16v2H4v-2Z"/></svg>
+						</button>
+					</div>
+
+					<!-- Mobile actions -->
+					<div class="md:hidden flex items-center gap-2">
+						<button class="open-font-panel grid place-items-center h-10 w-10 rounded-lg bg-white/5 ring-1 ring-white/10" aria-label="Schriften öffnen">
+							<svg class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16v2H4V5Zm0 6h10v2H4v-2Zm0 6h16v2H4v-2Z"/></svg>
+						</button>
+						<button id="mobileMenuBtn" class="grid place-items-center h-10 w-10 rounded-lg bg-white/5 ring-1 ring-white/10">
+						<svg class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+						</button>
+					</div>
+				</div>
+
+				<!-- Mobile menu -->
+				<div id="mobileMenu" class="md:hidden hidden border-t border-white/10 py-3 space-y-2">
+					<a href="#" class="block rounded-lg px-3 py-2 text-sm font-medium text-brand-400 bg-white/5">Home</a>
+					<a href="#about" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5">Über uns</a>
+					<a href="#features" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5">Leistungen</a>
+					<a href="#pages" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5">Pages</a>
+					<a href="#cta" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5">Kontakt</a>
+					<div class="pt-2 flex items-center gap-2">
+						<a href="#signin" class="inline-flex items-center rounded-lg bg-brand-600/20 text-brand-400 px-3 py-2 text-sm font-semibold ring-1 ring-brand-600/30">Sign In</a>
+						<a href="#signup" class="inline-flex items-center rounded-lg bg-white/10 text-white px-3 py-2 text-sm font-semibold ring-1 ring-white/10">Sign Up</a>
+					</div>
+				</div>
+			</nav>
+		</header>
+
+		<!-- Hero -->
+		<main>
+			<section class="relative overflow-visible bg-gradient-to-br from-night-900 via-night-800 to-night-900">
+				<!-- radial glows (corners) -->
+				<div class="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full blur-3xl" style="background-color: var(--c-glow-1);"></div>
+				<div class="pointer-events-none absolute -bottom-40 -right-24 h-96 w-96 rounded-full blur-3xl" style="background-color: var(--c-glow-2);"></div>
+				<!-- bottom fade to blend into next section (deeper) -->
+				<div aria-hidden="true" class="pointer-events-none absolute inset-x-0 -bottom-32 h-48" style="background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, var(--c-hero-to) 45%, var(--c-bg) 75%, var(--c-bg) 100%);"></div>
+
+				<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+					  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20">
+						<!-- Left copy -->
+						<div class="lg:col-span-7">
+							<h1 class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white">
+								Ads & Kurzvideos, die
+								<span class="underline decoration-brand-500 decoration-[6px] underline-offset-8">verkaufen</span>
+							</h1>
+							<p class="mt-6 text-slate-300 max-w-2xl leading-relaxed">
+								Wir produzieren performante Kurzvideos und konvertierende Ads für TikTok, Meta & YouTube – von der Hook über die Produktion bis zum Reporting.
+							</p>
+							<div class="mt-8 flex flex-wrap items-center gap-4">
+								<a href="#cta" class="inline-flex items-center rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow hover:bg-brand-500">
+									Angebot anfordern
+									<svg class="ml-2 h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h9.69L10.22 6.03a.75.75 0 1 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 1 1-1.06-1.06l3.22-3.22H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg>
+								</a>
+								<a href="#showreel" class="inline-flex items-center rounded-xl bg-white/10 px-5 py-3 text-sm font-semibold text-white ring-1 ring-white/10 hover:bg-white/15">
+									<svg class="mr-2 h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7-11-7Z"/></svg>
+									Showreel ansehen
+								</a>
+							</div>
+						</div>
+
+						<!-- Right visuals (single image) -->
+						<div class="lg:col-span-5">
+							<div class="mx-auto w-full max-w-md">
+								<div class="overflow-hidden rounded-2xl ring-1 ring-white/10 shadow-glass">
+									<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop" alt="Coding" class="h-80 w-full object-cover"/>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- About -->
+			<section id="about" class="relative -mt-8 overflow-visible bg-transparent">
+				<!-- glow -->
+				<div class="pointer-events-none absolute -bottom-20 -right-12 h-64 w-64 rounded-full blur-3xl" style="background-color: var(--c-glow-2);"></div>
+				<div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+					<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+						<!-- Left: Text -->
+						<div class="lg:col-span-7">
+							<div class="max-w-xl">
+								<h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Über uns</h2>
+								<p class="mt-4 text-slate-300 leading-relaxed">Wir sind eine Ads‑ & Kurzvideo‑Agentur. Unser Fokus: Creatives, die Aufmerksamkeit holen und Verkäufe steigern. Von der Hook‑Idee über UGC‑Produktionen bis zum finalen Cut – alles aus einer Hand.</p>
+								<p class="mt-4 text-slate-300 leading-relaxed">Mit einem klaren, performance‑orientierten Prozess liefern wir planbar neue Creatives, testen Varianten und skalieren die Gewinner. So entstehen kontinuierlich Ads, die messbar performen.</p>
+								<!-- Stichpunkte entfernt auf Wunsch -->
+								<div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+								<div class="rounded-xl bg-white/5 ring-1 ring-white/10 p-5">
+									<div class="text-sm text-slate-300">Videos produziert</div>
+									<div class="mt-1 text-2xl font-bold text-white">500+</div>
+								</div>
+								<div class="rounded-xl bg-white/5 ring-1 ring-white/10 p-5">
+									<div class="text-sm text-slate-300">Betreute Brands</div>
+									<div class="mt-1 text-2xl font-bold text-white">40+</div>
+								</div>
+								</div>
+
+								<!-- Buttons entfernt auf Wunsch -->
+							</div>
+						</div>
+
+						<!-- Right: Image -->
+						<div class="lg:col-span-5">
+							<div class="overflow-hidden rounded-2xl ring-1 ring-white/10 shadow-glass">
+								<img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=1600&auto=format&fit=crop" alt="Team im Büro" class="w-full h-[280px] sm:h-[320px] md:h-[360px] object-cover" />
+							</div>
+						</div>
+					</div>
+					</div>
+				</section>
+
+			<!-- Features -->
+			<section id="features" class="relative -mt-2 overflow-visible bg-transparent">
+				<!-- glow -->
+				<div class="pointer-events-none absolute -top-16 -right-10 h-64 w-64 rounded-full blur-3xl" style="background-color: var(--c-glow-1);"></div>
+				<div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+					<div class="max-w-3xl">
+						<h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Leistungen, die performen</h2>
+						<p class="mt-3 text-slate-300">Creatives und Prozesse für skalierbare Ads auf TikTok, Meta & YouTube.</p>
+					</div>
+
+					<div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+						<!-- Feature 1 -->
+						<div class="group rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 hover:bg-white/10 transition">
+							<div class="h-11 w-11 rounded-xl bg-brand-600/20 text-brand-400 ring-1 ring-brand-600/30 grid place-items-center">
+								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3H4V6Zm0 5h16v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7Zm4 2v3h6v-3H8Z"/></svg>
+							</div>
+							<h3 class="mt-4 text-lg font-semibold text-white">Hook‑Strategie</h3>
+							<p class="mt-2 text-sm leading-relaxed text-slate-300">Starke Hook‑Varianten für die ersten 3 Sekunden – mehr Attention, bessere Watchtime.</p>
+						</div>
+
+						<!-- Feature 2 -->
+						<div class="group rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 hover:bg-white/10 transition">
+							<div class="h-11 w-11 rounded-xl bg-brand-600/20 text-brand-400 ring-1 ring-brand-600/30 grid place-items-center">
+								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 .001 20.001A10 10 0 0 0 12 2Zm-1 15-4-4 1.414-1.414L11 13.172l5.586-5.586L18 9l-7 8Z"/></svg>
+							</div>
+							<h3 class="mt-4 text-lg font-semibold text-white">UGC‑Produktionen</h3>
+							<p class="mt-2 text-sm leading-relaxed text-slate-300">Creator‑Material inkl. Briefing, Aufnahme‑Guides, Untertitel & Rechte‑Management.</p>
+						</div>
+
+						<!-- Feature 3 -->
+						<div class="group rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 hover:bg-white/10 transition">
+							<div class="h-11 w-11 rounded-xl bg-brand-600/20 text-brand-400 ring-1 ring-brand-600/30 grid place-items-center">
+								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v3H3V5Zm0 5h20v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7Z"/></svg>
+							</div>
+							<h3 class="mt-4 text-lg font-semibold text-white">A/B‑Testing</h3>
+							<p class="mt-2 text-sm leading-relaxed text-slate-300">Kontinuierliche Creative‑Tests für bessere CTR, Watchtime und CPA.</p>
+						</div>
+
+						<!-- Feature 4 -->
+						<div class="group rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 hover:bg-white/10 transition">
+							<div class="h-11 w-11 rounded-xl bg-brand-600/20 text-brand-400 ring-1 ring-brand-600/30 grid place-items-center">
+								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l7 4v10l-7 4-7-4V7l7-4Zm0 2.3L7 7.97v8.06l5 2.67 5-2.67V7.97L12 5.3Z"/></svg>
+							</div>
+							<h3 class="mt-4 text-lg font-semibold text-white">Plattform‑Ready</h3>
+							<p class="mt-2 text-sm leading-relaxed text-slate-300">Formate 9:16, 1:1 & 16:9, saubere Captions, Cut‑Points und Thumbnails.</p>
+						</div>
+
+						<!-- Feature 5 -->
+						<div class="group rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 hover:bg-white/10 transition">
+							<div class="h-11 w-11 rounded-xl bg-brand-600/20 text-brand-400 ring-1 ring-brand-600/30 grid place-items-center">
+								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 1 5 5v3h1a2 2 0 1 1 0 4h-1v3a5 5 0 1 1-10 0v-3H6a2 2 0 1 1 0-4h1V7a5 5 0 0 1 5-5Z"/></svg>
+							</div>
+							<h3 class="mt-4 text-lg font-semibold text-white">Skalierbare Produktion</h3>
+							<p class="mt-2 text-sm leading-relaxed text-slate-300">Wiederholbare Zyklen für 4–20+ Videos/Monat – planbar und schnell.</p>
+						</div>
+
+						<!-- Feature 6 -->
+						<div class="group rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 hover:bg-white/10 transition">
+							<div class="h-11 w-11 rounded-xl bg-brand-600/20 text-brand-400 ring-1 ring-brand-600/30 grid place-items-center">
+								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h14v2H5V4Zm0 7h14v2H5v-2Zm0 7h14v2H5v-2Z"/></svg>
+							</div>
+							<h3 class="mt-4 text-lg font-semibold text-white">Reporting & Learnings</h3>
+							<p class="mt-2 text-sm leading-relaxed text-slate-300">Klarer Report mit Learnings und Next Steps pro Zyklus.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Stats / Ergebnisse in Zahlen -->
+			<section id="stats" class="relative -mt-2 overflow-visible bg-transparent">
+				<!-- glow -->
+				<div class="pointer-events-none absolute -top-12 -left-10 h-56 w-56 rounded-full blur-3xl" style="background-color: var(--c-glow-2);"></div>
+				<div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+					<div class="max-w-3xl">
+						<h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Ergebnisse in Zahlen</h2>
+						<p class="mt-3 text-slate-300">Kurzvideos und Ads, die messbar performen</p>
+					</div>
+					<div class="mt-10 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+						<div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6">
+							<div class="text-3xl sm:text-4xl font-extrabold text-white">800+</div>
+							<div class="mt-1 text-sm text-slate-300">produzierte Ads</div>
+						</div>
+						<div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6">
+							<div class="text-3xl sm:text-4xl font-extrabold text-white">60+</div>
+							<div class="mt-1 text-sm text-slate-300">betreute Kanäle</div>
+						</div>
+						<div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6">
+							<div class="text-3xl sm:text-4xl font-extrabold text-white">3.1%</div>
+							<div class="mt-1 text-sm text-slate-300">Ø CTR (Meta/TikTok)</div>
+						</div>
+						<div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6">
+							<div class="text-3xl sm:text-4xl font-extrabold text-white">−28%</div>
+							<div class="mt-1 text-sm text-slate-300">CPA im Schnitt</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Pricing -->
+			<section id="pricing" class="relative -mt-2 overflow-visible bg-transparent">
+				<div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+					<div class="max-w-3xl">
+						<h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Pakete</h2>
+						<p class="mt-3 text-slate-300">Wählen Sie das passende Creative‑Paket – monatlich skalierbar.</p>
+					</div>
+					<div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+						<!-- Starter -->
+						<div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 flex flex-col">
+							<h3 class="text-lg font-semibold text-white">Starter (Creatives)</h3>
+							<div class="mt-2 text-3xl font-extrabold text-white">€ 199<span class="text-base font-medium text-slate-300">/Monat</span></div>
+							<ul class="mt-4 space-y-2 text-sm">
+								<li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 rounded-full" style="background-color: var(--c-accent);"></span><span class="text-slate-300">4 Short‑Form Videos (9:16)</span></li>
+								<li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 rounded-full" style="background-color: var(--c-accent);"></span><span class="text-slate-300">1 Hook‑Pack (6 Varianten)</span></li>
+							</ul>
+							<div class="mt-6">
+								<a href="#cta" class="inline-flex items-center rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow hover:bg-brand-500">Jetzt starten</a>
+							</div>
+						</div>
+
+						<!-- Pro -->
+						<div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 flex flex-col">
+							<div class="inline-flex self-start px-2 py-1 text-[11px] rounded bg-indigo-500/20 text-white ring-1 ring-white/10">Beliebt</div>
+							<h3 class="mt-2 text-lg font-semibold text-white">Pro (Creatives + Ads)</h3>
+							<div class="mt-2 text-3xl font-extrabold text-white">€ 499<span class="text-base font-medium text-slate-300">/Monat</span></div>
+							<ul class="mt-4 space-y-2 text-sm">
+								<li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 rounded-full" style="background-color: var(--c-accent);"></span><span class="text-slate-300">12 Videos/Monat + 2 Hook‑Packs</span></li>
+								<li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 rounded-full" style="background-color: var(--c-accent);"></span><span class="text-slate-300">Ad‑Management (Meta/TikTok)</span></li>
+								<li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 rounded-full" style="background-color: var(--c-accent);"></span><span class="text-slate-300">Wöchentliches Reporting</span></li>
+							</ul>
+							<div class="mt-6">
+								<a href="#cta" class="inline-flex items-center rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow hover:bg-brand-500">Pro anfragen</a>
+							</div>
+						</div>
+
+						<!-- Business -->
+						<div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 flex flex-col">
+							<h3 class="text-lg font-semibold text-white">Business (Scale)</h3>
+							<div class="mt-2 text-3xl font-extrabold text-white">€ 999<span class="text-base font-medium text-slate-300">/Monat</span></div>
+							<ul class="mt-4 space-y-2 text-sm">
+								<li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 rounded-full" style="background-color: var(--c-accent);"></span><span class="text-slate-300">20+ Videos/Monat, UGC‑Casting</span></li>
+								<li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 rounded-full" style="background-color: var(--c-accent);"></span><span class="text-slate-300">Full‑Funnel Kampagnen, Creative‑Testing</span></li>
+								<li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 rounded-full" style="background-color: var(--c-accent);"></span><span class="text-slate-300">Dedizierter Slack & SLA</span></li>
+							</ul>
+							<div class="mt-6">
+								<a href="#cta" class="inline-flex items-center rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow hover:bg-brand-500">Kontakt aufnehmen</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+            
+
+			<!-- CTA -->
+			<section id="cta" class="relative -mt-2 overflow-visible bg-transparent">
+				<!-- subtle glow -->
+				<div class="pointer-events-none absolute -top-16 -right-10 h-56 w-56 rounded-full blur-3xl" style="background-color: var(--c-glow-2);"></div>
+				<div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-14 lg:py-16">
+					<div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 sm:p-8 relative overflow-hidden">
+						<div class="grid grid-cols-1 md:grid-cols-12 items-center gap-4">
+							<div class="md:col-span-9">
+								<h3 class="text-2xl sm:text-3xl font-extrabold text-white">Kostenloses Erstgespräch sichern</h3>
+								<p class="mt-1 text-slate-300">Kurze Anfrage – ich melde mich innerhalb von 24 Stunden.</p>
+							</div>
+							<div class="md:col-span-3 md:justify-self-end">
+								<a href="mailto:info@example.com" class="inline-flex items-center justify-center w-full md:w-auto rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow hover:bg-brand-500">Unverbindlich anfragen</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+			<!-- Footer (moved to the very end) -->
+			<footer id="footer" class="relative bg-transparent">
+				<div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+					<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+						<div>
+							<div class="flex items-center gap-3">
+								<span class="inline-grid place-items-center h-9 w-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-500 text-white shadow ring-1 ring-white/10">
+									<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3 6.7 3.7v7L12 18.7 5.3 13V6l6.7-3.7Z"/></svg>
+								</span>
+								<span class="text-lg font-semibold text-white">Niklas Ganz</span>
+							</div>
+							<p class="mt-3 text-sm text-slate-300">Ads & Kurzvideos mit Fokus auf Performance und Conversion.</p>
+						</div>
+						<div>
+							<h4 class="text-sm font-semibold text-white">Seiten</h4>
+							<ul class="mt-3 space-y-2 text-sm text-slate-300">
+								<li><a href="#about" class="hover:text-white">Über uns</a></li>
+								<li><a href="#features" class="hover:text-white">Leistungen</a></li>
+								<li><a href="#pricing" class="hover:text-white">Pakete</a></li>
+								<li><a href="#cta" class="hover:text-white">Kontakt</a></li>
+							</ul>
+						</div>
+						<div>
+							<h4 class="text-sm font-semibold text-white">Rechtliches</h4>
+							<ul class="mt-3 space-y-2 text-sm text-slate-300">
+								<li><a href="#" class="hover:text-white">Impressum</a></li>
+								<li><a href="#" class="hover:text-white">Datenschutz</a></li>
+								<li><a href="#" class="hover:text-white">AGB</a></li>
+							</ul>
+						</div>
+						<div>
+							<h4 class="text-sm font-semibold text-white">Kontakt</h4>
+							<ul class="mt-3 space-y-2 text-sm text-slate-300">
+								<li><a href="mailto:info@example.com" class="hover:text-white">info@example.com</a></li>
+								<li><a href="#" class="hover:text-white">LinkedIn</a></li>
+								<li><a href="#" class="hover:text-white">Instagram</a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="mt-8 text-xs text-slate-400">© <span id="year"></span> Niklas Ganz. Alle Rechte vorbehalten.</div>
+				</div>
+			</footer>
+
+		<!-- Slide-in Font Sidebar -->
+		<div id="fontOverlay" class="fixed inset-0 bg-transparent hidden z-40"></div>
+		<aside id="fontPanel" class="ui-shell fixed right-0 top-0 h-full w-80 sm:w-96 ring-1 ring-white/10 shadow-glass translate-x-full transition-transform duration-300 z-50 flex flex-col" style="background-color:#0B1220;color:#ffffff;">
+			<div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+				<h3 class="text-sm font-semibold text-white">Schriften</h3>
+				<div class="flex items-center gap-2">
+					<button id="fontReset" class="text-xs px-3 py-1 rounded-lg bg-white/10 ring-1 ring-white/10 text-white hover:bg-white/15">Reset</button>
+					<button id="closeFontPanel" class="grid place-items-center h-9 w-9 rounded-md bg-white/5 ring-1 ring-white/10 hover:bg-white/10" aria-label="Schließen">
+						<svg class="h-4 w-4 text-white/80" viewBox="0 0 24 24" fill="currentColor"><path d="M6.225 4.811 4.81 6.225 10.586 12l-5.775 5.775 1.414 1.414L12 13.414l5.775 5.775 1.414-1.414L13.414 12l5.775-5.775-1.414-1.414L12 10.586 6.225 4.811Z"/></svg>
+					</button>
+				</div>
+			</div>
+			<div class="p-4 overflow-y-auto space-y-4">
+				<label for="fontSelect" class="block text-xs font-medium text-white/80">Schriftart</label>
+				<select id="fontSelect" class="w-full rounded-md bg-white/5 text-white ring-1 ring-white/10 px-3 py-2.5 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-brand-600">
+					<!-- options are populated by JS -->
+				</select>
+				<p class="text-[11px] text-white/50">Wirkt auf die ganze Seite (Navbar, Hero, Features).</p>
+
+				<!-- Live Preview -->
+				<div class="rounded-lg bg-white/5 ring-1 ring-white/10 p-4">
+					<div class="flex items-center justify-between">
+						<span class="text-xs text-white/60">Vorschau</span>
+						<span id="fontPreviewName" class="text-xs px-2 py-1 rounded bg-white/10 text-white"></span>
+					</div>
+					<div class="mt-3 space-y-2">
+						<div id="fontPreviewAa" class="text-3xl leading-none text-white">Aa</div>
+						<div id="fontPreviewTitle" class="text-lg font-semibold text-white">Überschrift – The quick brown fox</div>
+						<p id="fontPreviewText" class="text-sm text-slate-300">Schnelle braune Füchse springen über faule Hunde. 0123456789</p>
+					</div>
+				</div>
+
+				<!-- Theme Colors -->
+				<div class="pt-2">
+					<h4 class="text-xs font-semibold text-white/80 mb-2">Farben</h4>
+					<div class="grid grid-cols-2 gap-3">
+						<label class="block text-[11px] text-white/70">Hintergrund
+							<input id="cBg" type="color" class="mt-1 block h-9 w-full rounded bg-white/5 ring-1 ring-white/10 border-0 p-1" value="#0B1220" />
+						</label>
+						<label class="block text-[11px] text-white/70">Text
+							<input id="cText" type="color" class="mt-1 block h-9 w-full rounded bg-white/5 ring-1 ring-white/10 border-0 p-1" value="#ffffff" />
+						</label>
+						<label class="block text-[11px] text-white/70">Text (Muted)
+							<input id="cTextMuted" type="color" class="mt-1 block h-9 w-full rounded bg-white/5 ring-1 ring-white/10 border-0 p-1" value="#cbd5e1" />
+						</label>
+						<label class="block text-[11px] text-white/70">Brand
+							<input id="cBrand" type="color" class="mt-1 block h-9 w-full rounded bg-white/5 ring-1 ring-white/10 border-0 p-1" value="#4A52F7" />
+						</label>
+						<label class="block text-[11px] text-white/70">Akzent
+							<input id="cAccent" type="color" class="mt-1 block h-9 w-full rounded bg-white/5 ring-1 ring-white/10 border-0 p-1" value="#6366F1" />
+						</label>
+					</div>
+					<div class="grid grid-cols-2 gap-3 mt-3">
+						<label class="block text-[11px] text-white/70">Hero From
+							<input id="cHeroFrom" type="color" class="mt-1 block h-9 w-full rounded bg-white/5 ring-1 ring-white/10 border-0 p-1" value="#0B1220" />
+						</label>
+						<label class="block text-[11px] text-white/70">Hero Via
+							<input id="cHeroVia" type="color" class="mt-1 block h-9 w-full rounded bg-white/5 ring-1 ring-white/10 border-0 p-1" value="#111828" />
+						</label>
+						<label class="block text-[11px] text-white/70">Hero To
+							<input id="cHeroTo" type="color" class="mt-1 block h-9 w-full rounded bg-white/5 ring-1 ring-white/10 border-0 p-1" value="#0B1220" />
+						</label>
+						<label class="block text-[11px] text-white/70">Glow 1
+							<input id="cGlow1" type="color" class="mt-1 block h-9 w-full rounded bg-white/5 ring-1 ring-white/10 border-0 p-1" value="#4A52F7" />
+						</label>
+						<label class="block text-[11px] text-white/70">Glow 2
+							<input id="cGlow2" type="color" class="mt-1 block h-9 w-full rounded bg-white/5 ring-1 ring-white/10 border-0 p-1" value="#6366F1" />
+						</label>
+					</div>
+
+					<div class="mt-4">
+						<label for="themePresetSelect" class="block text-xs font-medium text-white/80 mb-1">Theme Preset</label>
+						<select id="themePresetSelect" class="w-full rounded-md bg-white/5 text-white ring-1 ring-white/10 px-3 py-2.5 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-brand-600">
+							<option disabled>──────── Dunkel ────────</option>
+							<option value="midnightBlue">Midnight Blue (Dunkel)</option>
+							<option value="indigoDeep">Deep Indigo (Dunkel)</option>
+							<option value="softNavy">Soft Navy (Dunkel)</option>
+							<option value="ocean">Ocean Teal (Dunkel)</option>
+							<option value="forestDark">Forest Night (Dunkel)</option>
+							<option value="monoDark">Charcoal Cyan (Dunkel)</option>
+							<option value="cyberpunk">Cyberpunk Neon (Dunkel)</option>
+							<option value="grapeSoda">Grape Soda (Dunkel)</option>
+							<option value="terminalGreen">Terminal Green (Dunkel)</option>
+							<option value="cobaltGold">Cobalt & Gold (Dunkel)</option>
+							<option value="graphiteOrange">Graphite Orange (Dunkel)</option>
+							<option disabled>──────── Hell ────────</option>
+							<option value="indexLight">Index Look (Hell)</option>
+							<option value="slateLight">Slate Blue (Hell)</option>
+							<option value="arcticLight">Arctic Sky (Hell)</option>
+							<option value="minimalLight">Minimal White (Hell)</option>
+							<option value="neutralGray">Neutral Gray (Hell)</option>
+							<option value="paperWarm">Paper Warm (Hell)</option>
+							<option value="mintFresh">Mint Fresh (Hell)</option>
+							<option value="aquaPopLight">Aqua Pop (Hell)</option>
+							<option value="rosePastel">Rose Pastel (Hell)</option>
+							<option value="sepiaVintage">Sepia Vintage (Hell)</option>
+							<option value="sunsetPop">Sunset Pop (Hell)</option>
+							<option value="creamLilac">Cream & Lilac (Hell)</option>
+							<option value="solarizedLight">Solarized (Hell)</option>
+						</select>
+					</div>
+				</div>
+			</div>
+		</aside>
+
+		<script>
+			// Navbar: add solid background once you start scrolling
+			(function(){
+				const header = document.getElementById('site-header');
+				const navInner = header?.querySelector('div.flex');
+						function apply(){
+							const scrolled = window.scrollY > 24;
+					header.classList.toggle('bg-transparent', !scrolled);
+					header.classList.toggle('bg-night-900/80', scrolled);
+					header.classList.toggle('backdrop-blur', scrolled);
+					header.classList.toggle('ring-1', scrolled);
+					header.classList.toggle('ring-white/10', scrolled);
+					header.classList.toggle('shadow-lg', scrolled);
+					navInner && navInner.classList.toggle('py-3', scrolled);
+					navInner && navInner.classList.toggle('py-4', !scrolled);
+				}
+				window.addEventListener('scroll', apply, { passive: true });
+				apply();
+			})();
+
+			// Mobile menu toggle
+			(function(){
+				const btn = document.getElementById('mobileMenuBtn');
+				const menu = document.getElementById('mobileMenu');
+				if (!btn || !menu) return;
+				btn.addEventListener('click', () => {
+					menu.classList.toggle('hidden');
+				});
+			})();
+
+			// Font picker + sidebar (select)
+			(function(){
+			  const root = document.documentElement;
+			  const select = document.getElementById('fontSelect');
+			  const reset = document.getElementById('fontReset');
+			  const openers = Array.from(document.querySelectorAll('.open-font-panel'));
+			  const panel = document.getElementById('fontPanel');
+			  const overlay = document.getElementById('fontOverlay');
+			  const closeBtn = document.getElementById('closeFontPanel');
+			  const KEY = 'app-font-family';
+			  const COLOR_KEY = 'app-theme-colors';
+
+			  const FONTS = [
+			    {label:'Inter', value:"'Inter', system-ui, sans-serif", preview:"'Inter',system-ui,sans-serif"},
+			    {label:'Poppins', value:"'Poppins', system-ui, sans-serif", preview:"'Poppins',system-ui,sans-serif"},
+			    {label:'Roboto', value:"'Roboto', system-ui, sans-serif", preview:"'Roboto',system-ui,sans-serif"},
+			    {label:'Montserrat', value:"'Montserrat', system-ui, sans-serif", preview:"'Montserrat',system-ui,sans-serif"},
+			    {label:'Manrope', value:"'Manrope', system-ui, sans-serif", preview:"'Manrope',system-ui,sans-serif"},
+			    {label:'DM Sans', value:"'DM Sans', system-ui, sans-serif", preview:"'DM Sans',system-ui,sans-serif"},
+			    {label:'Space Grotesk', value:"'Space Grotesk', system-ui, sans-serif", preview:"'Space Grotesk',system-ui,sans-serif"},
+			    {label:'Sora', value:"'Sora', system-ui, sans-serif", preview:"'Sora',system-ui,sans-serif"},
+			    {label:'Outfit', value:"'Outfit', system-ui, sans-serif", preview:"'Outfit',system-ui,sans-serif"},
+			    {label:'Lexend', value:"'Lexend', system-ui, sans-serif", preview:"'Lexend',system-ui,sans-serif"},
+			    {label:'Urbanist', value:"'Urbanist', system-ui, sans-serif", preview:"'Urbanist',system-ui,sans-serif"},
+			    {label:'Work Sans', value:"'Work Sans', system-ui, sans-serif", preview:"'Work Sans',system-ui,sans-serif"},
+			    {label:'Raleway', value:"'Raleway', system-ui, sans-serif", preview:"'Raleway',system-ui,sans-serif"},
+			    {label:'Nunito', value:"'Nunito', system-ui, sans-serif", preview:"'Nunito',system-ui,sans-serif"},
+			    {label:'Open Sans', value:"'Open Sans', system-ui, sans-serif", preview:"'Open Sans',system-ui,sans-serif"},
+			  ];
+			  function apply(font){
+			    root.style.setProperty('--app-font', font);
+			    try { localStorage.setItem(KEY, font); } catch {}
+			  }
+			  const saved = (()=>{ try { return localStorage.getItem(KEY); } catch { return null; } })();
+			  // populate select
+			  if (select) {
+			    select.innerHTML = '';
+			    FONTS.forEach(f => {
+			      const opt = document.createElement('option');
+			      opt.value = f.value;
+			      opt.textContent = f.label;
+			      opt.style.fontFamily = f.preview;
+			      // Improve readability in native dropdowns on Windows (force dark text on light bg)
+			      opt.style.color = '#0b1220';
+			      opt.style.backgroundColor = '#ffffff';
+			      select.appendChild(opt);
+			    });
+			  }
+			  const previewEls = {
+			    name: document.getElementById('fontPreviewName'),
+			    aa: document.getElementById('fontPreviewAa'),
+			    title: document.getElementById('fontPreviewTitle'),
+			    text: document.getElementById('fontPreviewText'),
+			  };
+			  function updatePreview(fontValue){
+			    const meta = FONTS.find(f => f.value === fontValue) || FONTS[0];
+			    const ff = meta.preview;
+			    if (previewEls.name) previewEls.name.textContent = meta.label;
+			    if (previewEls.aa) previewEls.aa.style.fontFamily = ff;
+			    if (previewEls.title) previewEls.title.style.fontFamily = ff;
+			    if (previewEls.text) previewEls.text.style.fontFamily = ff;
+			  }
+
+			  const initial = saved || "'Inter', system-ui, sans-serif";
+			  apply(initial);
+			  if (select) select.value = initial;
+			  updatePreview(initial);
+			  select?.addEventListener('change', () => { apply(select.value); updatePreview(select.value); });
+			  reset?.addEventListener('click', () => { const val = "'Inter', system-ui, sans-serif"; apply(val); if (select) select.value = val; updatePreview(val); });
+
+			  // Colors
+			  const colorInputs = {
+			    bg: document.getElementById('cBg'),
+			    text: document.getElementById('cText'),
+			    muted: document.getElementById('cTextMuted'),
+			    brand: document.getElementById('cBrand'),
+			    accent: document.getElementById('cAccent'),
+			    heroFrom: document.getElementById('cHeroFrom'),
+			    heroVia: document.getElementById('cHeroVia'),
+			    heroTo: document.getElementById('cHeroTo'),
+			    glow1: document.getElementById('cGlow1'),
+			    glow2: document.getElementById('cGlow2'),
+			  };
+			  const presetBtns = {
+			    darkBlue: document.getElementById('colorReset'),
+			    ocean: document.getElementById('colorPresetOcean'),
+			    emerald: document.getElementById('colorPresetEmerald'),
+			  };
+			  const PRESETS = {
+			    darkBlue: { bg:'#0B1220', text:'#ffffff', muted:'#cbd5e1', brand:'#4A52F7', heroFrom:'#0B1220', heroVia:'#111828', heroTo:'#0B1220', glow1:'#4A52F7', glow2:'#6366F1' },
+			    ocean: { bg:'#071a1f', text:'#e6faff', muted:'#b3dfe8', brand:'#00bcd4', heroFrom:'#041015', heroVia:'#072027', heroTo:'#041015', glow1:'#00bcd4', glow2:'#53d3e6' },
+			    emerald: { bg:'#07130d', text:'#edfff8', muted:'#b6e6d3', brand:'#10b981', heroFrom:'#07130d', heroVia:'#0c2a1f', heroTo:'#07130d', glow1:'#10b981', glow2:'#34d399' },
+			    lightBlue: { bg:'#ffffff', text:'#0b1220', muted:'#475569', brand:'#2563eb', heroFrom:'#f8fafc', heroVia:'#eef2ff', heroTo:'#ffffff', glow1:'#2563eb', glow2:'#60a5fa' },
+			    lightNeutral: { bg:'#ffffff', text:'#0b1220', muted:'#475569', brand:'#1f2937', heroFrom:'#fafafa', heroVia:'#f4f4f5', heroTo:'#ffffff', glow1:'#1f2937', glow2:'#6b7280' },
+			    lightWarm: { bg:'#ffffff', text:'#1f2937', muted:'#6b7280', brand:'#f97316', heroFrom:'#fff7ed', heroVia:'#ffedd5', heroTo:'#ffffff', glow1:'#f97316', glow2:'#fdba74' },
+			    purple: { bg:'#0f0a1f', text:'#f4f1ff', muted:'#c7bdfd', brand:'#8b5cf6', heroFrom:'#100b20', heroVia:'#1e143a', heroTo:'#100b20', glow1:'#8b5cf6', glow2:'#a78bfa' },
+			    orange: { bg:'#1f1303', text:'#fff7ed', muted:'#fed7aa', brand:'#f59e0b', heroFrom:'#1a0f02', heroVia:'#3b2206', heroTo:'#1a0f02', glow1:'#f59e0b', glow2:'#fdba74' },
+			    rose: { bg:'#1a0b0d', text:'#fff1f2', muted:'#fecdd3', brand:'#f43f5e', heroFrom:'#1a0b0d', heroVia:'#361319', heroTo:'#1a0b0d', glow1:'#f43f5e', glow2:'#fb7185' },
+			    indexLight: { bg:'#ffffff', text:'#0b1220', muted:'#64748b', brand:'#2563eb', heroFrom:'#ffffff', heroVia:'#ffffff', heroTo:'#ffffff', glow1:'#2563eb', glow2:'#60a5fa' },
+			    // New blue-leaning presets
+			    softBlueLight: { bg:'#f5faff', text:'#0b1220', muted:'#475569', brand:'#2563eb', accent:'#60a5fa', heroFrom:'#f0f7ff', heroVia:'#eef2ff', heroTo:'#ffffff', glow1:'#2563eb', glow2:'#60a5fa' },
+			    arcticLight: { bg:'#eef6ff', text:'#0b1220', muted:'#475569', brand:'#3b82f6', accent:'#22d3ee', heroFrom:'#e6f0ff', heroVia:'#eef2ff', heroTo:'#ffffff', glow1:'#3b82f6', glow2:'#22d3ee' },
+			    slateLight: { bg:'#f8fafc', text:'#0b1220', muted:'#475569', brand:'#2563eb', accent:'#64748b', heroFrom:'#f1f5f9', heroVia:'#eef2ff', heroTo:'#ffffff', glow1:'#2563eb', glow2:'#93c5fd' },
+			    midnightBlue: { bg:'#0a1224', text:'#e6efff', muted:'#b6c2e7', brand:'#3b82f6', accent:'#60a5fa', heroFrom:'#0a1224', heroVia:'#0e1a33', heroTo:'#0a1224', glow1:'#3b82f6', glow2:'#60a5fa' },
+			    twilightBlue: { bg:'#0c1024', text:'#eaefff', muted:'#c1c9f5', brand:'#6366f1', accent:'#a78bfa', heroFrom:'#0c1024', heroVia:'#1a1f3a', heroTo:'#0c1024', glow1:'#6366f1', glow2:'#a78bfa' },
+			    softNavy: { bg:'#0b1321', text:'#e8f0ff', muted:'#b8c4e3', brand:'#2563eb', accent:'#7dd3fc', heroFrom:'#0b1321', heroVia:'#14203a', heroTo:'#0b1321', glow1:'#2563eb', glow2:'#7dd3fc' },
+			    // Clean & hell
+			    minimalLight: { bg:'#ffffff', text:'#0b1220', muted:'#64748b', brand:'#111827', accent:'#94a3b8', heroFrom:'#ffffff', heroVia:'#fafafa', heroTo:'#ffffff', glow1:'#111827', glow2:'#9ca3af' },
+			    paperWarm: { bg:'#fffbf5', text:'#1f2937', muted:'#6b7280', brand:'#0ea5e9', accent:'#f59e0b', heroFrom:'#fff7ed', heroVia:'#fffbeb', heroTo:'#fffbf5', glow1:'#0ea5e9', glow2:'#f59e0b' },
+			    mintFresh: { bg:'#f0fff8', text:'#0b1220', muted:'#475569', brand:'#10b981', accent:'#14b8a6', heroFrom:'#ecfeff', heroVia:'#e6fffb', heroTo:'#f0fff8', glow1:'#10b981', glow2:'#14b8a6' },
+			    neutralGray: { bg:'#f3f4f6', text:'#111827', muted:'#6b7280', brand:'#2563eb', accent:'#111827', heroFrom:'#f3f4f6', heroVia:'#e5e7eb', heroTo:'#ffffff', glow1:'#2563eb', glow2:'#9ca3af' },
+			    // Clean & dunkel
+			    indigoDeep: { bg:'#0b1020', text:'#e6e9ff', muted:'#c7d2fe', brand:'#6366f1', accent:'#818cf8', heroFrom:'#0b1020', heroVia:'#141a33', heroTo:'#0b1020', glow1:'#6366f1', glow2:'#818cf8' },
+			    forestDark: { bg:'#0c1a14', text:'#ecfdf5', muted:'#a7f3d0', brand:'#10b981', accent:'#34d399', heroFrom:'#0c1a14', heroVia:'#113128', heroTo:'#0c1a14', glow1:'#10b981', glow2:'#34d399' },
+			    monoDark: { bg:'#0b0b0b', text:'#f5f5f5', muted:'#a3a3a3', brand:'#22d3ee', accent:'#38bdf8', heroFrom:'#0b0b0b', heroVia:'#111111', heroTo:'#0b0b0b', glow1:'#22d3ee', glow2:'#38bdf8' },
+			    // Verspielt / “crazy”
+			    rosePastel: { bg:'#fff1f5', text:'#1f2937', muted:'#6b7280', brand:'#f43f5e', accent:'#fb7185', heroFrom:'#fff1f5', heroVia:'#ffe4e6', heroTo:'#ffffff', glow1:'#f43f5e', glow2:'#fb7185' },
+			    sepiaVintage: { bg:'#f8f1e1', text:'#1f2937', muted:'#6b7280', brand:'#b45309', accent:'#d97706', heroFrom:'#f8f1e1', heroVia:'#fae8c8', heroTo:'#fffaf0', glow1:'#b45309', glow2:'#d97706' },
+			    cyberpunk: { bg:'#0b0014', text:'#eff6ff', muted:'#a5b4fc', brand:'#e11d48', accent:'#22d3ee', heroFrom:'#0b0014', heroVia:'#1a0033', heroTo:'#0b0014', glow1:'#e11d48', glow2:'#22d3ee' },
+			    terminalGreen: { bg:'#001b00', text:'#d1fae5', muted:'#a7f3d0', brand:'#22c55e', accent:'#84cc16', heroFrom:'#001b00', heroVia:'#003300', heroTo:'#001b00', glow1:'#22c55e', glow2:'#84cc16' },
+			    sunsetPop: { bg:'#1a0a00', text:'#fff7ed', muted:'#fed7aa', brand:'#f97316', accent:'#ef4444', heroFrom:'#1a0a00', heroVia:'#3b1a00', heroTo:'#1a0a00', glow1:'#f97316', glow2:'#ef4444' },
+			    aquaPopLight: { bg:'#ecfeff', text:'#0b1220', muted:'#475569', brand:'#06b6d4', accent:'#0ea5e9', heroFrom:'#ecfeff', heroVia:'#e0f2fe', heroTo:'#ffffff', glow1:'#06b6d4', glow2:'#0ea5e9' },
+			    grapeSoda: { bg:'#13081a', text:'#f5f3ff', muted:'#ddd6fe', brand:'#a855f7', accent:'#fb7185', heroFrom:'#13081a', heroVia:'#240e33', heroTo:'#13081a', glow1:'#a855f7', glow2:'#fb7185' },
+			    solarizedLight: { bg:'#fdf6e3', text:'#073642', muted:'#586e75', brand:'#268bd2', accent:'#2aa198', heroFrom:'#fefaf1', heroVia:'#fdf6e3', heroTo:'#ffffff', glow1:'#268bd2', glow2:'#2aa198' },
+			    // New distinct combos
+			    cobaltGold: { bg:'#0a1220', text:'#e5e7eb', muted:'#cbd5e1', brand:'#1e3a8a', accent:'#f59e0b', heroFrom:'#0a1220', heroVia:'#0f172a', heroTo:'#0a1220', glow1:'#1e3a8a', glow2:'#f59e0b' },
+			    graphiteOrange: { bg:'#0e0f12', text:'#f3f4f6', muted:'#a3a3a3', brand:'#f97316', accent:'#22d3ee', heroFrom:'#0e0f12', heroVia:'#111827', heroTo:'#0e0f12', glow1:'#f97316', glow2:'#22d3ee' },
+			    creamLilac: { bg:'#fffdf8', text:'#111827', muted:'#6b7280', brand:'#7c3aed', accent:'#f472b6', heroFrom:'#fffdf8', heroVia:'#fbf4ff', heroTo:'#ffffff', glow1:'#7c3aed', glow2:'#f472b6' },
+			  };
+			  function applyColors(c){
+			    if (!c) return;
+			    root.style.setProperty('--c-bg', c.bg);
+			    root.style.setProperty('--c-text', c.text);
+			    root.style.setProperty('--c-text-muted', c.muted);
+			    root.style.setProperty('--c-brand', c.brand);
+			    // Accent (falls back to brand)
+			    const accentHex = c.accent || c.brand || '#6366F1';
+			    root.style.setProperty('--c-accent', accentHex);
+			    // derive surface/border based on background luminance
+			    const lum = getLuminance(c.bg);
+			    const isLight = lum > 0.6;
+			    root.style.setProperty('--c-surface-1', isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.05)');
+			    root.style.setProperty('--c-surface-2', isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.10)');
+			    root.style.setProperty('--c-border', isLight ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.10)');
+			    // navbar adapts to theme for contrast
+			    root.style.setProperty('--c-nav', isLight ? 'rgba(255,255,255,0.9)' : 'rgba(11,18,32,0.85)');
+			    root.style.setProperty('--c-hero-from', toRgbA(c.heroFrom || c.bg));
+			    root.style.setProperty('--c-hero-via', toRgbA(c.heroVia || c.bg));
+			    root.style.setProperty('--c-hero-to', toRgbA(c.heroTo || c.bg));
+			    root.style.setProperty('--c-glow-1', toRgbA(c.glow1 || c.brand, 0.25));
+			    root.style.setProperty('--c-glow-2', toRgbA(c.glow2 || c.brand, 0.20));
+			    // derive soft/ ring from brand
+			    try {
+			      const rgba = hexToRgb(c.brand);
+			      root.style.setProperty('--c-brand-soft', `rgba(${rgba.r}, ${rgba.g}, ${rgba.b}, 0.20)`);
+			      root.style.setProperty('--c-brand-ring', `rgba(${rgba.r}, ${rgba.g}, ${rgba.b}, 0.30)`);
+			      const a = hexToRgb(accentHex);
+			      root.style.setProperty('--c-accent-soft', `rgba(${a.r}, ${a.g}, ${a.b}, 0.20)`);
+			    } catch{}
+			    try { localStorage.setItem(COLOR_KEY, JSON.stringify(c)); } catch{}
+			    // Toggle light class for readability fixes (e.g., .text-white)
+			    document.documentElement.classList.toggle('is-light', isLight);
+			  }
+			  function hexToRgb(hex){
+			    const m = hex.replace('#','');
+			    const bigint = parseInt(m.length===3? m.split('').map(x=>x+x).join(''): m, 16);
+			    return { r:(bigint>>16)&255, g:(bigint>>8)&255, b:bigint&255 };
+			  }
+			  function getLuminance(hex){ const {r,g,b}=hexToRgb(hex); const srgb=[r,g,b].map(v=>{v/=255;return v<=0.03928? v/12.92: Math.pow((v+0.055)/1.055,2.4)}); return 0.2126*srgb[0]+0.7152*srgb[1]+0.0722*srgb[2]; }
+			  function toRgbA(hex, a=1){ const {r,g,b}=hexToRgb(hex); return `rgba(${r}, ${g}, ${b}, ${a})`; }
+			  function syncInputs(c){
+			    if (!c) return;
+			    colorInputs.bg && (colorInputs.bg.value = c.bg);
+			    colorInputs.text && (colorInputs.text.value = c.text);
+			    colorInputs.muted && (colorInputs.muted.value = c.muted);
+			    colorInputs.brand && (colorInputs.brand.value = c.brand);
+			    colorInputs.accent && (colorInputs.accent.value = c.accent || c.brand || '#6366F1');
+			    colorInputs.heroFrom && (colorInputs.heroFrom.value = c.heroFrom || c.bg);
+			    colorInputs.heroVia && (colorInputs.heroVia.value = c.heroVia || c.bg);
+			    colorInputs.heroTo && (colorInputs.heroTo.value = c.heroTo || c.bg);
+			    colorInputs.glow1 && (colorInputs.glow1.value = c.glow1 || c.brand);
+			    colorInputs.glow2 && (colorInputs.glow2.value = c.glow2 || c.brand);
+			  }
+			  // load saved colors
+			  const savedColors = (()=>{ try { return JSON.parse(localStorage.getItem(COLOR_KEY)||'null'); } catch { return null; } })();
+			  if (savedColors) { applyColors(savedColors); syncInputs(savedColors); }
+			  else { syncInputs(PRESETS.darkBlue); }
+			  // input listeners
+			  Object.values(colorInputs).forEach((inp)=>{
+			    inp?.addEventListener('input', ()=>{
+			      applyColors({
+			        bg: colorInputs.bg?.value || '#0B1220',
+			        text: colorInputs.text?.value || '#ffffff',
+			        muted: colorInputs.muted?.value || '#cbd5e1',
+			        brand: colorInputs.brand?.value || '#4A52F7',
+			        accent: colorInputs.accent?.value || colorInputs.brand?.value || '#6366F1',
+			        heroFrom: colorInputs.heroFrom?.value || colorInputs.bg?.value || '#0B1220',
+			        heroVia: colorInputs.heroVia?.value || colorInputs.bg?.value || '#0B1220',
+			        heroTo: colorInputs.heroTo?.value || colorInputs.bg?.value || '#0B1220',
+			        glow1: colorInputs.glow1?.value || colorInputs.brand?.value || '#4A52F7',
+			        glow2: colorInputs.glow2?.value || colorInputs.brand?.value || '#4A52F7',
+			      });
+			    });
+			  });
+			  // presets buttons (legacy)
+			  presetBtns.darkBlue?.addEventListener('click', ()=>{ applyColors(PRESETS.darkBlue); syncInputs(PRESETS.darkBlue); });
+			  presetBtns.ocean?.addEventListener('click', ()=>{ applyColors(PRESETS.ocean); syncInputs(PRESETS.ocean); });
+			  presetBtns.emerald?.addEventListener('click', ()=>{ applyColors(PRESETS.emerald); syncInputs(PRESETS.emerald); });
+			  // presets select
+			  const presetSelect = document.getElementById('themePresetSelect');
+			  // Ensure preset options are legible in native UI
+			  if (presetSelect) {
+			    Array.from(presetSelect.options).forEach(opt=>{ opt.style.color = '#0b1220'; opt.style.backgroundColor = '#ffffff'; });
+			  }
+			  presetSelect?.addEventListener('change', ()=>{
+			    const key = presetSelect.value;
+			    const p = PRESETS[key];
+			    if (p){ applyColors(p); syncInputs(p); }
+			  });
+
+			  function open(){ panel?.classList.remove('translate-x-full'); overlay?.classList.remove('hidden'); }
+			  function close(){ panel?.classList.add('translate-x-full'); overlay?.classList.add('hidden'); }
+			  openers.forEach(o => o.addEventListener('click', open));
+			  overlay?.addEventListener('click', close);
+			  closeBtn?.addEventListener('click', close);
+			  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') close(); });
+			})();
+
+			// Footer year
+			(function(){
+				const y = document.getElementById('year');
+				if (y) y.textContent = new Date().getFullYear();
+			})();
+		</script>
+	</body>
+</html>
+
